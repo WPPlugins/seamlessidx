@@ -1,0 +1,2332 @@
+/* SeamlessIDX — base styles for the search and listing detail routes.
+   Brand colors/font arrive as CSS custom properties via wp_add_inline_style()
+   (see includes/class-assets.php) — never hardcoded per-client here.
+
+   The search route's look/spacing intentionally mirrors the platform's own
+   /listings page (src/components/search/SearchFilters.tsx, ListingCard.tsx)
+   so a client's WordPress search page reads as the same product, not a
+   simplified plugin version of it. color-mix() gives brand-tinted "active"
+   backgrounds without needing to compute a tint of an arbitrary client hex
+   in PHP; every browser this plugin targets in 2026 supports it. */
+
+.seamlessidx {
+	font-family: var(--seamlessidx-font, inherit);
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 24px 16px;
+}
+
+/* The search route's own root goes edge-to-edge (the filter bar needs a
+   full-width background) — .seamlessidx-container below re-establishes the
+   centered max width just for the parts that need it. Same reasoning for
+   the listing detail route: its nav bar and gallery need to go edge-to-edge
+   too, so .seamlessidx-listing-body/-nav-inner re-establish width there. */
+.seamlessidx.seamlessidx-search,
+.seamlessidx.seamlessidx-listing {
+	max-width: none;
+	padding: 0;
+}
+
+.seamlessidx-container {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 24px 16px;
+}
+@media (min-width: 640px) {
+	.seamlessidx-container { padding-left: 24px; padding-right: 24px; }
+}
+@media (min-width: 1024px) {
+	.seamlessidx-container { padding-left: 32px; padding-right: 32px; }
+}
+
+.seamlessidx-icon {
+	flex-shrink: 0;
+}
+
+/* Filter bar */
+.seamlessidx-filterbar {
+	background: #fff;
+	border-bottom: 1px solid #e5e7eb;
+}
+.seamlessidx-filterbar-form {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 12px 16px;
+}
+@media (min-width: 640px) {
+	.seamlessidx-filterbar-form { padding-left: 24px; padding-right: 24px; }
+}
+@media (min-width: 1024px) {
+	.seamlessidx-filterbar-form { padding-left: 32px; padding-right: 32px; }
+}
+.seamlessidx-filterbar-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.seamlessidx-search-field {
+	position: relative;
+	flex: 1 1 200px;
+	max-width: 380px;
+	display: flex;
+	align-items: center;
+}
+.seamlessidx-search-field svg {
+	position: absolute;
+	left: 12px;
+	color: #9ca3af;
+	pointer-events: none;
+}
+.seamlessidx-search-field input {
+	width: 100%;
+	padding: 9px 14px 9px 34px;
+	border: 1px solid #d1d5db;
+	border-radius: 9999px;
+	font-size: 14px;
+	background: #fff;
+}
+.seamlessidx-search-field input:focus {
+	outline: none;
+	border-color: var(--seamlessidx-primary, #2563eb);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--seamlessidx-primary, #2563eb) 20%, transparent);
+}
+
+/* Pill dropdowns — plain <details>/<summary>, no JS required to open/close;
+   assets/js/seamlessidx.js only adds single-open-at-a-time + outside-click
+   polish on top. */
+.seamlessidx-dd {
+	position: relative;
+}
+.seamlessidx-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 16px;
+	border-radius: 9999px;
+	border: 1px solid #d1d5db;
+	font-size: 14px;
+	font-weight: 500;
+	color: #374151;
+	background: #fff;
+	cursor: pointer;
+	white-space: nowrap;
+	list-style: none;
+	transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.seamlessidx-pill::-webkit-details-marker {
+	display: none;
+}
+.seamlessidx-pill:hover {
+	border-color: #9ca3af;
+}
+.seamlessidx-pill.is-active {
+	background: color-mix(in srgb, var(--seamlessidx-primary, #2563eb) 8%, white);
+	border-color: var(--seamlessidx-primary, #2563eb);
+	color: var(--seamlessidx-primary, #2563eb);
+}
+.seamlessidx-chevron {
+	transition: transform 0.15s ease;
+}
+.seamlessidx-dd[open] .seamlessidx-chevron {
+	transform: rotate(180deg);
+}
+.seamlessidx-pill-count {
+	background: var(--seamlessidx-primary, #2563eb);
+	color: #fff;
+	font-size: 10px;
+	font-weight: 700;
+	border-radius: 9999px;
+	width: 16px;
+	height: 16px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.seamlessidx-panel {
+	position: absolute;
+	top: calc(100% + 8px);
+	left: 0;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+	z-index: 50;
+}
+@media (max-width: 640px) {
+	.seamlessidx-panel {
+		left: auto;
+		right: 0;
+	}
+}
+
+.seamlessidx-panel-list {
+	padding: 6px;
+	min-width: 190px;
+}
+.seamlessidx-panel-link {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	border-radius: 8px;
+	font-size: 14px;
+	color: #374151;
+	text-decoration: none;
+}
+.seamlessidx-panel-link:hover {
+	background: #f9fafb;
+}
+.seamlessidx-panel-link.is-selected {
+	color: var(--seamlessidx-primary, #2563eb);
+	font-weight: 600;
+}
+.seamlessidx-check-box {
+	width: 16px;
+	height: 16px;
+	border: 1.5px solid #d1d5db;
+	border-radius: 4px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	color: #fff;
+}
+.seamlessidx-panel-link-check.is-selected .seamlessidx-check-box {
+	background: var(--seamlessidx-primary, #2563eb);
+	border-color: var(--seamlessidx-primary, #2563eb);
+}
+
+.seamlessidx-panel-price,
+.seamlessidx-panel-more {
+	padding: 16px;
+	width: 280px;
+}
+.seamlessidx-panel-grid-2 {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+.seamlessidx-panel-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-bottom: 12px;
+}
+.seamlessidx-panel-field:last-of-type {
+	margin-bottom: 0;
+}
+.seamlessidx-panel-field label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #6b7280;
+}
+.seamlessidx-panel-field select,
+.seamlessidx-panel-field input {
+	padding: 8px 10px;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	font-size: 14px;
+	background: #fff;
+}
+.seamlessidx-panel-field select:focus,
+.seamlessidx-panel-field input:focus {
+	outline: none;
+	border-color: var(--seamlessidx-primary, #2563eb);
+}
+.seamlessidx-panel-checks {
+	display: flex;
+	gap: 16px;
+	margin-bottom: 14px;
+}
+.seamlessidx-panel-checks label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 14px;
+	color: #374151;
+	cursor: pointer;
+}
+.seamlessidx-panel-apply {
+	width: 100%;
+	background: var(--seamlessidx-primary, #2563eb);
+	color: #fff;
+	border: none;
+	border-radius: 8px;
+	padding: 9px;
+	font-weight: 600;
+	font-size: 14px;
+	cursor: pointer;
+}
+.seamlessidx-panel-apply:hover {
+	opacity: 0.92;
+}
+
+.seamlessidx-panel-quickpicks {
+	padding: 16px;
+	width: 300px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.seamlessidx-panel-label {
+	display: block;
+	font-size: 12px;
+	font-weight: 600;
+	color: #6b7280;
+	margin-bottom: 8px;
+}
+.seamlessidx-quickpick-row {
+	display: flex;
+	gap: 4px;
+}
+.seamlessidx-quickpick {
+	flex: 1;
+	text-align: center;
+	padding: 6px 0;
+	font-size: 12px;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	color: #374151;
+	text-decoration: none;
+	transition: border-color 0.15s ease;
+}
+.seamlessidx-quickpick:hover {
+	border-color: var(--seamlessidx-primary, #2563eb);
+}
+.seamlessidx-quickpick.is-selected {
+	background: var(--seamlessidx-primary, #2563eb);
+	color: #fff;
+	border-color: var(--seamlessidx-primary, #2563eb);
+}
+
+.seamlessidx-clear {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 14px;
+	color: #6b7280;
+	text-decoration: none;
+	padding: 8px 4px;
+}
+.seamlessidx-clear:hover {
+	color: #dc2626;
+}
+
+/* Results header — its own full-width white section above the filter bar
+   (see search-results.php's docblock for the ordering); .seamlessidx-container
+   on the same element as .seamlessidx-results-header re-centers/pads it the
+   same as the map+grid below. */
+.seamlessidx-results-header-wrap {
+	background: #fff;
+	border-bottom: 1px solid #f3f4f6;
+}
+.seamlessidx-results-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding-top: 20px;
+	padding-bottom: 20px;
+}
+.seamlessidx-city-intro {
+	flex-basis: 100%;
+	margin: 0;
+	max-width: 720px;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #6b7280;
+}
+.seamlessidx-heading {
+	font-size: 24px;
+	font-weight: 700;
+	color: #111827;
+	margin: 0;
+}
+.seamlessidx-count {
+	font-size: 14px;
+	color: #6b7280;
+	margin: 0;
+}
+.seamlessidx-header-actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.seamlessidx-save-search-trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	padding: 8px 16px;
+	font-size: 14px;
+	font-weight: 500;
+	color: #374151;
+	cursor: pointer;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.seamlessidx-save-search-trigger:hover {
+	background: #f9fafb;
+	border-color: #d1d5db;
+}
+.seamlessidx-save-search-trigger svg {
+	color: var(--seamlessidx-primary, #2563eb);
+}
+
+/* Grid/Map view toggle */
+.seamlessidx-view-toggle {
+	margin-left: auto;
+	display: flex;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	overflow: hidden;
+}
+.seamlessidx-view-toggle-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 12px;
+	font-size: 14px;
+	font-weight: 500;
+	color: #4b5563;
+	text-decoration: none;
+	background: #fff;
+}
+.seamlessidx-view-toggle-btn:hover {
+	background: #f9fafb;
+}
+.seamlessidx-view-toggle-btn + .seamlessidx-view-toggle-btn {
+	border-left: 1px solid #d1d5db;
+}
+.seamlessidx-view-toggle-btn.is-active {
+	background: var(--seamlessidx-primary, #2563eb);
+	color: #fff;
+}
+@media (max-width: 480px) {
+	.seamlessidx-view-toggle-label { display: none; }
+}
+
+/* Browse by area */
+.seamlessidx-browse-area {
+	margin-top: 40px;
+	padding-top: 24px;
+	border-top: 1px solid #f3f4f6;
+}
+.seamlessidx-browse-area-title {
+	font-size: 13px;
+	font-weight: 600;
+	color: #6b7280;
+	margin: 0 0 10px;
+	line-height: 1.4;
+	letter-spacing: normal;
+	text-transform: none;
+	font-family: inherit;
+}
+/* Area page FAQ (templates/partials/area-faq.php). */
+.seamlessidx-faq {
+	margin-top: 40px;
+	padding-top: 24px;
+	border-top: 1px solid #f3f4f6;
+	max-width: 760px;
+}
+.seamlessidx .seamlessidx-faq-title {
+	font-size: 18px;
+	font-weight: 700;
+	color: #111827;
+	margin: 0 0 12px;
+	line-height: 1.3;
+}
+.seamlessidx-faq dt {
+	font-size: 15px;
+	font-weight: 600;
+	color: #111827;
+	margin: 16px 0 4px;
+}
+.seamlessidx-faq dd {
+	font-size: 14px;
+	line-height: 1.6;
+	color: #4b5563;
+	margin: 0;
+}
+.seamlessidx-city-intro a {
+	color: inherit;
+	font-weight: 600;
+}
+.seamlessidx-browse-area-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.seamlessidx-browse-area-link {
+	font-size: 13px;
+	color: #374151;
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	padding: 6px 12px;
+	text-decoration: none;
+	transition: background-color 0.15s ease;
+}
+.seamlessidx-browse-area-link:hover {
+	background: #f3f4f6;
+}
+
+/* Results grid */
+.seamlessidx-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 20px;
+}
+@media (min-width: 640px) {
+	.seamlessidx-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+	.seamlessidx-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.seamlessidx-empty {
+	padding: 80px 0;
+	text-align: center;
+	color: #9ca3af;
+}
+.seamlessidx-empty-title {
+	font-size: 18px;
+	font-weight: 600;
+	margin: 0;
+}
+.seamlessidx-empty-hint {
+	font-size: 14px;
+	margin: 4px 0 0;
+}
+
+/* Listing card */
+.seamlessidx-card {
+	display: block;
+	position: relative;
+	background: #fff;
+	border: 1px solid #f3f4f6;
+	border-radius: 12px;
+	overflow: hidden;
+	text-decoration: none;
+	color: inherit;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+	transition: box-shadow 0.2s ease;
+}
+.seamlessidx-card:hover {
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+.seamlessidx-card:hover .seamlessidx-card-photo {
+	transform: scale(1.05);
+}
+/* Covers the whole card, sits under the save button (lower z-index) so
+   the button's clicks land on it instead of falling through to this link —
+   see listing-card.php's docblock for the full "stretched link" rationale. */
+.seamlessidx-card-linkoverlay {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+.seamlessidx-card-media {
+	position: relative;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	background: #f3f4f6;
+}
+.seamlessidx-card-photo {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.3s ease;
+}
+.seamlessidx-card-save {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 2;
+	width: 34px;
+	height: 34px;
+	border-radius: 9999px;
+	border: none;
+	background: rgba(255, 255, 255, 0.9);
+	color: #6b7280;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+	transition: background-color 0.15s ease;
+}
+.seamlessidx-card-save:hover {
+	background: #fff;
+	color: #ef4444;
+}
+.seamlessidx-badge {
+	position: absolute;
+	font-size: 11px;
+	font-weight: 600;
+	color: #fff;
+	padding: 4px 8px;
+	border-radius: 4px;
+}
+.seamlessidx-badge-status {
+	top: 12px;
+	left: 12px;
+}
+.seamlessidx-badge-pool {
+	bottom: 12px;
+	right: 12px;
+	background: var(--seamlessidx-primary, #2563eb);
+}
+.seamlessidx-badge-open-house {
+	top: 40px;
+	left: 12px;
+	background: #059669;
+}
+.seamlessidx-badge-tour {
+	bottom: 12px;
+	left: 12px;
+	background: rgba(17,24,39,0.8);
+}
+.seamlessidx-card-body {
+	padding: 16px;
+}
+.seamlessidx-card-payment {
+	font-size: 13px;
+	font-weight: 600;
+	color: #4b5563;
+	margin: 0 0 4px;
+}
+.seamlessidx-card-price {
+	font-size: 22px;
+	font-weight: 700;
+	color: #111827;
+	margin: 0 0 4px;
+}
+.seamlessidx-card-price-secondary {
+	font-size: 13px;
+	font-weight: 500;
+	color: #9ca3af;
+	margin-left: 6px;
+}
+.seamlessidx-card-address {
+	display: flex;
+	align-items: flex-start;
+	gap: 5px;
+	font-size: 14px;
+	color: #4b5563;
+	margin: 0 0 12px;
+	line-height: 1.4;
+}
+.seamlessidx-card-address svg {
+	margin-top: 2px;
+	color: var(--seamlessidx-primary, #2563eb);
+}
+.seamlessidx-card-stats {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	font-size: 13px;
+	color: #374151;
+	border-top: 1px solid #f3f4f6;
+	padding-top: 12px;
+}
+.seamlessidx-card-stats span {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+}
+.seamlessidx-card-stats svg {
+	color: #9ca3af;
+}
+.seamlessidx-card-footer {
+	font-size: 12px;
+	color: #9ca3af;
+	margin: 8px 0 0;
+}
+
+/* Pagination */
+.seamlessidx-pagination {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 32px;
+	font-weight: 600;
+	font-size: 14px;
+}
+.seamlessidx-pagination a {
+	color: var(--seamlessidx-primary, #2563eb);
+	text-decoration: none;
+}
+.seamlessidx-pagination a:hover {
+	text-decoration: underline;
+}
+
+/* Map (search results + listing detail) — Mapbox GL, not Google Maps; see
+   includes/class-map-styles.php's docblock for why. */
+.seamlessidx-map-wrap {
+	border-radius: 12px;
+	overflow: hidden;
+	border: 1px solid #e5e7eb;
+	margin-bottom: 24px;
+}
+.seamlessidx-map {
+	width: 100%;
+	height: 420px;
+}
+@media (min-width: 768px) {
+	.seamlessidx-map { height: 500px; }
+}
+.seamlessidx-map-listing {
+	height: 280px;
+	border-radius: 12px;
+	overflow: hidden;
+	margin-top: 12px;
+}
+.seamlessidx-map-pin {
+	background: #6b7280;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	padding: 5px 10px;
+	border-radius: 9999px;
+	border: 2px solid #fff;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+	cursor: pointer;
+	white-space: nowrap;
+}
+.seamlessidx-map-popup {
+	width: 220px;
+	font-family: var(--seamlessidx-font, inherit);
+}
+.seamlessidx-map-popup img {
+	width: 100%;
+	height: 110px;
+	object-fit: cover;
+	display: block;
+}
+.seamlessidx-map-popup-body {
+	padding: 10px;
+}
+.seamlessidx-map-popup-price {
+	font-size: 15px;
+	font-weight: 700;
+	margin: 0 0 2px;
+	color: #111827;
+}
+.seamlessidx-map-popup-street {
+	font-size: 12px;
+	color: #555;
+	margin: 0 0 6px;
+}
+.seamlessidx-map-popup-stats {
+	font-size: 11px;
+	color: #777;
+	margin: 0;
+}
+.seamlessidx-map-popup-link {
+	display: block;
+	margin-top: 8px;
+	background: var(--seamlessidx-primary, #2563eb);
+	color: #fff;
+	text-align: center;
+	padding: 6px;
+	border-radius: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+/* Generic content block (About, Features, Property Details, Location,
+   Schools, Mortgage Calculator, Nearby, ...) — distinct from
+   .seamlessidx-card, which is the clickable property card in the search
+   results grid; these are plain white padded panels, never links. */
+.seamlessidx-block {
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 16px;
+	padding: 24px;
+	margin-bottom: 20px;
+}
+.seamlessidx-block-heading {
+	font-size: 19px;
+	font-weight: 700;
+	color: #111827;
+	margin: 0 0 12px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.seamlessidx-block-subheading {
+	font-size: 13px;
+	color: #6b7280;
+	margin: -8px 0 16px;
+}
+
+/* AI Insights — deliberately a fixed blue/indigo/purple treatment, not the
+   client's --seamlessidx-primary brand color, so it reads as a distinct
+   platform-powered feature rather than blending into the rest of the page
+   like every other .seamlessidx-block. Matches the hosted site's own
+   AIInsightsCard.tsx design exactly (approved there first). */
+.seamlessidx-ai-insights {
+	position: relative;
+	overflow: hidden;
+	background: linear-gradient(to bottom right, #eff6ff, #eef2ff, #faf5ff);
+	border-color: #c7d2fe;
+}
+.seamlessidx-ai-insights-glow {
+	position: absolute;
+	top: -40px;
+	right: -40px;
+	width: 160px;
+	height: 160px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(96,165,250,0.2), rgba(168,85,247,0.2));
+	filter: blur(24px);
+	pointer-events: none;
+}
+.seamlessidx-ai-insights-header {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 16px;
+}
+.seamlessidx-ai-insights-badge {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 28px;
+	height: 28px;
+	border-radius: 8px;
+	background: linear-gradient(to bottom right, #2563eb, #4f46e5);
+	color: #fff;
+	box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+.seamlessidx-ai-insights-pill {
+	margin-left: auto;
+	font-size: 10px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #4338ca;
+	background: rgba(255,255,255,0.7);
+	border: 1px solid #c7d2fe;
+	border-radius: 999px;
+	padding: 4px 10px;
+	white-space: nowrap;
+}
+.seamlessidx-ai-insights-list {
+	position: relative;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.seamlessidx-ai-insights-list li {
+	position: relative;
+	padding-left: 18px;
+	font-size: 14px;
+	line-height: 1.6;
+	color: #374151;
+}
+.seamlessidx-ai-insights-list li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 8px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: linear-gradient(to bottom right, #2563eb, #4f46e5);
+}
+.seamlessidx-ai-insights-intro {
+	position: relative;
+	font-size: 14px;
+	line-height: 1.6;
+	color: #4b5563;
+	margin: 0 0 12px;
+}
+.seamlessidx-ai-insights [hidden] {
+	display: none !important;
+}
+.seamlessidx-ai-insights-btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 16px;
+	border: 0;
+	border-radius: 8px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: #fff;
+	background: linear-gradient(to bottom right, #2563eb, #4f46e5);
+	box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+	cursor: pointer;
+}
+.seamlessidx-ai-insights-btn:hover {
+	opacity: 0.9;
+}
+.seamlessidx-ai-insights-disclaimer {
+	position: relative;
+	font-size: 12px;
+	color: #6b7280;
+	margin: 16px 0 0;
+}
+
+/* Listing detail nav */
+.seamlessidx-listing-nav {
+	background: #fff;
+	border-bottom: 1px solid #e5e7eb;
+	position: sticky;
+	top: 0;
+	z-index: 30;
+}
+.seamlessidx-listing-nav-inner {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 12px 16px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 14px;
+}
+@media (min-width: 640px) {
+	.seamlessidx-listing-nav-inner { padding-left: 24px; padding-right: 24px; }
+}
+.seamlessidx-back-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: #374151;
+	font-weight: 500;
+	text-decoration: none;
+}
+.seamlessidx-back-link:hover {
+	color: var(--seamlessidx-primary, #2563eb);
+}
+.seamlessidx-listing-nav-address {
+	color: #9ca3af;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.seamlessidx-listing-nav-address::before {
+	content: "\00b7";
+	margin-right: 10px;
+	color: #d1d5db;
+}
+
+/* Listing body layout */
+.seamlessidx-listing-body {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 0 0 32px;
+}
+.seamlessidx-listing-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 20px;
+	padding: 20px 16px 0;
+}
+@media (min-width: 1024px) {
+	.seamlessidx-listing-grid { grid-template-columns: 1fr 380px; padding: 24px 32px 0; }
+}
+.seamlessidx-listing-sidebar {
+	display: none;
+}
+@media (min-width: 1024px) {
+	.seamlessidx-listing-sidebar { display: block; }
+}
+.seamlessidx-listing-sidebar-sticky {
+	position: sticky;
+	top: 76px;
+}
+.seamlessidx-stats-card-mobile {
+	margin-bottom: 20px;
+}
+@media (min-width: 1024px) {
+	.seamlessidx-stats-card-mobile { display: none; }
+}
+
+/* Photo gallery */
+.seamlessidx-gallery-empty {
+	height: 300px;
+	background: #f3f4f6;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	color: #9ca3af;
+	gap: 8px;
+}
+.seamlessidx-gallery-mosaic {
+	position: relative;
+	height: 340px;
+	background: #111827;
+	display: flex;
+	gap: 3px;
+	overflow: hidden;
+}
+@media (min-width: 640px) {
+	.seamlessidx-gallery-mosaic { height: 460px; border-radius: 0 0 16px 16px; }
+}
+.seamlessidx-gallery-hero {
+	flex: 3;
+	position: relative;
+	padding: 0;
+	border: none;
+	background: none;
+	cursor: pointer;
+	overflow: hidden;
+	display: block;
+}
+.seamlessidx-gallery-hero img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.5s ease;
+}
+.seamlessidx-gallery-hero:hover img {
+	transform: scale(1.03);
+}
+.seamlessidx-gallery-side {
+	display: none;
+	flex: 2;
+	gap: 3px;
+	grid-template-columns: 1fr 1fr;
+}
+@media (min-width: 640px) {
+	.seamlessidx-gallery-side { display: grid; }
+}
+.seamlessidx-gallery-cell {
+	position: relative;
+	padding: 0;
+	border: none;
+	cursor: pointer;
+	overflow: hidden;
+	display: block;
+}
+.seamlessidx-gallery-cell img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.5s ease;
+}
+.seamlessidx-gallery-cell:hover img {
+	transform: scale(1.03);
+}
+.seamlessidx-gallery-more {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.45);
+	color: #fff;
+	font-weight: 700;
+	font-size: 18px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.seamlessidx-gallery-viewall {
+	position: absolute;
+	bottom: 16px;
+	right: 16px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	background: rgba(255, 255, 255, 0.95);
+	color: #1f2937;
+	font-weight: 600;
+	font-size: 13px;
+	padding: 9px 16px;
+	border-radius: 10px;
+	border: none;
+	cursor: pointer;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Lightbox */
+.seamlessidx-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	background: rgba(0, 0, 0, 0.96);
+	display: flex;
+	flex-direction: column;
+}
+/* `display: flex` above has the same specificity as the UA stylesheet's
+   `[hidden] { display: none }` and comes later in the cascade, so it wins
+   and defeats the `hidden` attribute outright without this override —
+   assets/js/seamlessidx.js's initGallery()/initLeadModal() rely entirely
+   on toggling `hidden` to show/close both this and the lead modal below. */
+.seamlessidx-lightbox[hidden] {
+	display: none;
+}
+.seamlessidx-lightbox-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 24px;
+	flex-shrink: 0;
+	color: rgba(255, 255, 255, 0.6);
+	font-size: 14px;
+}
+.seamlessidx-lightbox-close {
+	background: none;
+	border: none;
+	color: rgba(255, 255, 255, 0.7);
+	cursor: pointer;
+	padding: 4px;
+}
+.seamlessidx-lightbox-close:hover {
+	color: #fff;
+}
+.seamlessidx-lightbox-stage {
+	flex: 1;
+	position: relative;
+	max-width: 1100px;
+	margin: 0 auto;
+	width: 100%;
+	padding: 0 56px;
+	min-height: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.seamlessidx-lightbox-image {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+.seamlessidx-lightbox-prev,
+.seamlessidx-lightbox-next {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	background: rgba(255, 255, 255, 0.1);
+	border: none;
+	color: #fff;
+	border-radius: 9999px;
+	padding: 12px;
+	cursor: pointer;
+}
+.seamlessidx-lightbox-prev:hover,
+.seamlessidx-lightbox-next:hover {
+	background: rgba(255, 255, 255, 0.25);
+}
+.seamlessidx-lightbox-prev { left: 8px; }
+.seamlessidx-lightbox-next { right: 8px; }
+.seamlessidx-lightbox-thumbs {
+	display: flex;
+	gap: 6px;
+	overflow-x: auto;
+	padding: 16px 24px;
+	justify-content: center;
+	flex-shrink: 0;
+}
+.seamlessidx-lightbox-thumb {
+	flex-shrink: 0;
+	width: 80px;
+	height: 54px;
+	padding: 0;
+	border: none;
+	border-radius: 8px;
+	overflow: hidden;
+	cursor: pointer;
+	opacity: 0.35;
+	transition: opacity 0.15s ease;
+}
+.seamlessidx-lightbox-thumb.is-active {
+	opacity: 1;
+	box-shadow: 0 0 0 2px #60a5fa;
+}
+.seamlessidx-lightbox-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+/* Quick stat tiles (inside the About This Home block) */
+.seamlessidx-quicktiles {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 10px;
+	margin-top: 18px;
+	padding-top: 18px;
+	border-top: 1px solid #f3f4f6;
+}
+@media (min-width: 480px) {
+	.seamlessidx-quicktiles { grid-template-columns: repeat(4, 1fr); }
+}
+.seamlessidx-quicktile {
+	text-align: center;
+	background: #f9fafb;
+	border-radius: 10px;
+	padding: 12px 4px;
+}
+.seamlessidx-quicktile-value {
+	font-size: 18px;
+	font-weight: 800;
+	color: #111827;
+	margin: 0;
+}
+.seamlessidx-quicktile-label {
+	font-size: 11px;
+	color: #6b7280;
+	margin: 2px 0 0;
+}
+
+.seamlessidx-listing-description {
+	line-height: 1.7;
+	color: #4b5563;
+	font-size: 15px;
+}
+.seamlessidx-listing-description p {
+	margin: 0 0 12px;
+}
+
+/* Features & Amenities — CSS-only tabs (hidden radios + sibling selectors),
+   see templates/partials/listing-features.php's docblock. */
+.seamlessidx-features-radio {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+.seamlessidx-features-tablist {
+	display: flex;
+	gap: 2px;
+	border-bottom: 1px solid #f3f4f6;
+	margin-bottom: 16px;
+	flex-wrap: wrap;
+}
+.seamlessidx-features-tablabel {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 9px 14px;
+	font-size: 14px;
+	font-weight: 500;
+	color: #6b7280;
+	cursor: pointer;
+	border-radius: 8px 8px 0 0;
+	margin-bottom: -1px;
+}
+.seamlessidx-features-tablabel:hover {
+	background: #f9fafb;
+}
+.seamlessidx-features-count {
+	font-size: 11px;
+	background: #f3f4f6;
+	color: #9ca3af;
+	border-radius: 9999px;
+	padding: 1px 6px;
+}
+.seamlessidx-features-panel {
+	display: none;
+}
+.seamlessidx-features-panel ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 8px 24px;
+}
+@media (min-width: 640px) {
+	.seamlessidx-features-panel ul { grid-template-columns: 1fr 1fr; }
+}
+.seamlessidx-features-panel li {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	font-size: 14px;
+	color: #374151;
+}
+.seamlessidx-features-panel li svg {
+	color: var(--seamlessidx-primary, #2563eb);
+	flex-shrink: 0;
+	margin-top: 2px;
+}
+/* Show/highlight whichever tab's radio is checked. */
+#seamlessidx-tab-interior:checked ~ .seamlessidx-features-tablist label[data-tab="interior"],
+#seamlessidx-tab-exterior:checked ~ .seamlessidx-features-tablist label[data-tab="exterior"],
+#seamlessidx-tab-community:checked ~ .seamlessidx-features-tablist label[data-tab="community"],
+#seamlessidx-tab-systems:checked ~ .seamlessidx-features-tablist label[data-tab="systems"] {
+	color: var(--seamlessidx-primary, #2563eb);
+	background: color-mix(in srgb, var(--seamlessidx-primary, #2563eb) 8%, white);
+}
+#seamlessidx-tab-interior:checked ~ .seamlessidx-features-panel[data-panel="interior"],
+#seamlessidx-tab-exterior:checked ~ .seamlessidx-features-panel[data-panel="exterior"],
+#seamlessidx-tab-community:checked ~ .seamlessidx-features-panel[data-panel="community"],
+#seamlessidx-tab-systems:checked ~ .seamlessidx-features-panel[data-panel="systems"] {
+	display: block;
+}
+
+/* Property Details table */
+.seamlessidx-details-table {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0 32px;
+}
+@media (min-width: 640px) {
+	.seamlessidx-details-table { grid-template-columns: 1fr 1fr; }
+}
+.seamlessidx-details-row {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 0;
+	border-bottom: 1px solid #f9fafb;
+	font-size: 14px;
+}
+.seamlessidx-details-label {
+	color: #6b7280;
+}
+.seamlessidx-details-value {
+	color: #1f2937;
+	font-weight: 500;
+	text-align: right;
+}
+
+/* Schools */
+.seamlessidx-school-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 0;
+	border-bottom: 1px solid #f9fafb;
+}
+.seamlessidx-school-row:last-child {
+	border-bottom: none;
+}
+.seamlessidx-school-name {
+	font-weight: 600;
+	font-size: 14px;
+	color: #111827;
+	margin: 0;
+}
+.seamlessidx-school-meta {
+	font-size: 12px;
+	color: #6b7280;
+	margin: 2px 0 0;
+}
+.seamlessidx-school-rating {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	background: color-mix(in srgb, var(--seamlessidx-primary, #2563eb) 10%, white);
+	color: var(--seamlessidx-primary, #2563eb);
+	font-size: 13px;
+	font-weight: 700;
+	padding: 4px 10px;
+	border-radius: 9999px;
+}
+.seamlessidx-school-rating svg {
+	fill: currentColor;
+}
+.seamlessidx-schools-disclaimer {
+	font-size: 12px;
+	color: #9ca3af;
+	margin: 12px 0 0;
+}
+
+/* Mortgage calculator */
+.seamlessidx-mortgage-field {
+	margin-bottom: 16px;
+}
+.seamlessidx-mortgage-field-row {
+	display: flex;
+	justify-content: space-between;
+	font-size: 13px;
+	margin-bottom: 5px;
+}
+.seamlessidx-mortgage-field-row label {
+	color: #6b7280;
+	font-weight: 500;
+}
+.seamlessidx-mortgage-field-row span {
+	font-weight: 600;
+	color: #111827;
+}
+.seamlessidx-mortgage input[type="range"] {
+	width: 100%;
+	accent-color: var(--seamlessidx-primary, #2563eb);
+}
+.seamlessidx-mortgage-years {
+	display: flex;
+	gap: 8px;
+}
+.seamlessidx-mortgage-year-btn {
+	flex: 1;
+	padding: 7px 0;
+	font-size: 13px;
+	border-radius: 6px;
+	border: 1px solid #d1d5db;
+	background: #fff;
+	color: #374151;
+	cursor: pointer;
+}
+.seamlessidx-mortgage-year-btn:hover {
+	border-color: var(--seamlessidx-primary, #2563eb);
+}
+.seamlessidx-mortgage-year-btn.is-active {
+	background: var(--seamlessidx-primary, #2563eb);
+	color: #fff;
+	border-color: var(--seamlessidx-primary, #2563eb);
+}
+.seamlessidx-mortgage-result {
+	margin-top: 20px;
+	padding-top: 20px;
+	border-top: 1px solid #f3f4f6;
+	text-align: center;
+}
+.seamlessidx-mortgage-result-label {
+	font-size: 13px;
+	color: #6b7280;
+	margin: 0;
+}
+.seamlessidx-mortgage-result-value {
+	font-size: 32px;
+	font-weight: 800;
+	color: var(--seamlessidx-primary, #2563eb);
+	margin: 2px 0 0;
+}
+.seamlessidx-mortgage-result-hint {
+	font-size: 11px;
+	color: #9ca3af;
+	margin: 6px 0 0;
+}
+
+/* Nearby listings (compact horizontal cards — distinct from the main
+   search grid's listing-card.php) */
+.seamlessidx-nearby-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 6px;
+}
+@media (min-width: 560px) {
+	.seamlessidx-nearby-grid { grid-template-columns: 1fr 1fr; }
+}
+.seamlessidx-nearby-item {
+	display: flex;
+	gap: 12px;
+	padding: 8px;
+	border-radius: 12px;
+	text-decoration: none;
+	color: inherit;
+	transition: background-color 0.15s ease;
+}
+.seamlessidx-nearby-item:hover {
+	background: #f9fafb;
+}
+.seamlessidx-nearby-item:hover .seamlessidx-nearby-photo {
+	transform: scale(1.05);
+}
+.seamlessidx-nearby-photo {
+	width: 108px;
+	height: 92px;
+	flex-shrink: 0;
+	object-fit: cover;
+	border-radius: 10px;
+	transition: transform 0.3s ease;
+}
+.seamlessidx-nearby-photo-wrap {
+	position: relative;
+	flex-shrink: 0;
+}
+.seamlessidx-nearby-sold-badge {
+	position: absolute;
+	top: 6px;
+	left: 6px;
+	background: #374151;
+	color: #fff;
+	font-size: 10px;
+	font-weight: 600;
+	padding: 2px 6px;
+	border-radius: 4px;
+}
+.seamlessidx-nearby-sold-date {
+	font-size: 12px;
+	font-weight: 400;
+	color: #9ca3af;
+}
+.seamlessidx-nearby-info {
+	min-width: 0;
+}
+.seamlessidx-nearby-price {
+	font-weight: 700;
+	font-size: 14px;
+	color: #111827;
+	margin: 0;
+}
+.seamlessidx-nearby-street {
+	font-size: 12px;
+	color: #6b7280;
+	margin: 1px 0 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.seamlessidx-nearby-city {
+	font-size: 12px;
+	color: #9ca3af;
+	margin: 0;
+}
+.seamlessidx-nearby-stats {
+	display: flex;
+	gap: 10px;
+	margin-top: 6px;
+	font-size: 11px;
+	color: #4b5563;
+}
+.seamlessidx-nearby-stats span {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+}
+
+/* MLS attribution footer */
+.seamlessidx-mls-attribution {
+	border-top: 1px solid #e5e7eb;
+	padding-top: 20px;
+	margin-top: 8px;
+}
+.seamlessidx-mls-attribution p {
+	font-size: 12px;
+	color: #9ca3af;
+	line-height: 1.6;
+	margin: 0 0 8px;
+}
+.seamlessidx-mls-attribution strong {
+	color: #6b7280;
+	font-weight: 600;
+}
+
+/* Monthly payment filter (templates/partials/search-bar.php) */
+.seamlessidx-panel-hint {
+	font-size: 12px;
+	color: #6b7280;
+	margin: 0 0 8px;
+}
+
+/* Open houses (templates/partials/listing-open-houses.php) */
+.seamlessidx-open-houses {
+	background: #ecfdf5;
+	border-color: #a7f3d0;
+}
+.seamlessidx-open-houses ul {
+	list-style: none;
+	margin: 0 0 12px;
+	padding: 0;
+	font-size: 15px;
+	line-height: 1.7;
+	color: #064e3b;
+}
+.seamlessidx-open-house-virtual {
+	margin-left: 8px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	color: #047857;
+	background: #fff;
+}
+.seamlessidx-open-house-cta {
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: 14px;
+	font-weight: 600;
+	color: #047857;
+	cursor: pointer;
+}
+
+/* Ask AI (templates/partials/ai-insights.php) */
+.seamlessidx-ask-ai {
+	position: relative;
+	margin-top: 20px;
+	padding-top: 20px;
+	border-top: 1px solid rgba(199,210,254,0.6);
+}
+.seamlessidx-ask-ai-title {
+	font-size: 14px;
+	font-weight: 600;
+	color: #111827;
+	margin: 0;
+}
+.seamlessidx-ask-ai-disclosure {
+	font-size: 12px;
+	color: #6b7280;
+	margin: 0 0 12px;
+}
+.seamlessidx-ask-ai [hidden] {
+	display: none !important;
+}
+.seamlessidx-ask-ai-turns {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-height: 288px;
+	overflow-y: auto;
+	margin-bottom: 12px;
+}
+.seamlessidx-ask-ai-bubble {
+	max-width: 85%;
+	margin: 0;
+	padding: 8px 14px;
+	border-radius: 16px;
+	font-size: 14px;
+	line-height: 1.6;
+}
+.seamlessidx-ask-ai-bubble.is-user {
+	align-self: flex-end;
+	color: #fff;
+	background: #4f46e5;
+}
+.seamlessidx-ask-ai-bubble.is-assistant {
+	align-self: flex-start;
+	color: #1f2937;
+	background: #fff;
+	border: 1px solid #e0e7ff;
+}
+.seamlessidx-ask-ai-suggestions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 12px;
+}
+.seamlessidx-ask-ai-suggestions button,
+.seamlessidx-ask-ai-handoff button {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	border: 1px solid #c7d2fe;
+	background: #fff;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.4;
+	color: #4338ca;
+	cursor: pointer;
+}
+.seamlessidx-ask-ai-suggestions button {
+	padding: 4px 12px;
+	border-radius: 999px;
+}
+.seamlessidx-ask-ai-form {
+	display: flex;
+	gap: 8px;
+	margin: 0;
+}
+.seamlessidx-ask-ai-form input {
+	flex: 1;
+	min-width: 0;
+	padding: 8px 12px;
+	border: 1px solid #c7d2fe;
+	border-radius: 8px;
+	font-size: 14px;
+	background: #fff;
+}
+.seamlessidx-ask-ai-form button {
+	display: inline-flex;
+	align-items: center;
+	padding: 8px;
+	border: 0;
+	border-radius: 8px;
+	color: #fff;
+	background: #4f46e5;
+	cursor: pointer;
+}
+.seamlessidx-ask-ai-form button:disabled {
+	opacity: 0.5;
+}
+.seamlessidx-ask-ai-error {
+	margin: 6px 0 0;
+	font-size: 12px;
+	color: #dc2626;
+}
+.seamlessidx-ask-ai-handoff {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+}
+.seamlessidx-ask-ai-handoff button {
+	padding: 6px 12px;
+	border-radius: 8px;
+}
+
+/* Listing Data Terms (templates/listing-terms.php) */
+.seamlessidx-terms {
+	max-width: 768px;
+	margin: 0 auto;
+	padding: 48px 16px;
+}
+.seamlessidx-terms h1 {
+	font-size: 30px;
+	font-weight: 800;
+	color: #111827;
+	margin: 0;
+}
+.seamlessidx-terms h2 {
+	font-size: 18px;
+	font-weight: 700;
+	color: #111827;
+	margin: 32px 0 8px;
+}
+.seamlessidx-terms p {
+	font-size: 16px;
+	line-height: 1.6;
+	color: #4b5563;
+	margin: 0;
+}
+.seamlessidx-terms .seamlessidx-terms-subtitle {
+	font-size: 14px;
+	color: #6b7280;
+	margin-top: 8px;
+}
+.seamlessidx .seamlessidx-terms-link {
+	font-size: 12px;
+	margin: 16px 0 0;
+}
+.seamlessidx-mls-attribution .seamlessidx-terms-link {
+	margin: 0;
+}
+.seamlessidx .seamlessidx-terms-link a {
+	color: #6b7280;
+	text-decoration: underline;
+}
+
+/* Stats/CTA card (templates/partials/listing-stats-card.php) */
+.seamlessidx-stats-card {
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 16px;
+	overflow: hidden;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+.seamlessidx-stats-top {
+	padding: 22px 22px 18px;
+}
+.seamlessidx-stats-badges {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 10px;
+	flex-wrap: wrap;
+}
+.seamlessidx-status-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #374151;
+	background: #f3f4f6;
+	padding: 4px 10px;
+	border-radius: 9999px;
+}
+.seamlessidx-status-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 9999px;
+}
+.seamlessidx-dom {
+	font-size: 12px;
+	color: #9ca3af;
+}
+.seamlessidx-stats-price-row {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+}
+.seamlessidx-stats-price {
+	font-size: 30px;
+	font-weight: 800;
+	color: #111827;
+	line-height: 1;
+	margin: 0;
+	letter-spacing: -0.01em;
+}
+.seamlessidx-stats-price-secondary {
+	font-size: 15px;
+	font-weight: 500;
+	color: #9ca3af;
+	margin-left: 8px;
+	letter-spacing: normal;
+}
+.seamlessidx-stats-price-save {
+	flex-shrink: 0;
+	width: 34px;
+	height: 34px;
+	border-radius: 9999px;
+	border: 1px solid #e5e7eb;
+	background: #fff;
+	color: #9ca3af;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+.seamlessidx-stats-price-save:hover {
+	background: #f9fafb;
+	color: #ef4444;
+}
+.seamlessidx-stats-persqft {
+	font-size: 13px;
+	color: #9ca3af;
+	margin: 6px 0 0;
+}
+/* The address block is the listing page's <h1> (in one copy of the card):
+   undo theme heading styles so it looks exactly like the old two lines. */
+.seamlessidx .seamlessidx-stats-address {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font: inherit;
+	line-height: inherit;
+	letter-spacing: normal;
+	text-transform: none;
+	color: inherit;
+}
+.seamlessidx .seamlessidx-stats-address > span {
+	display: block;
+}
+.seamlessidx-stats-street {
+	font-size: 14px;
+	font-weight: 600;
+	color: #1f2937;
+	margin: 14px 0 0;
+}
+.seamlessidx-stats-citystate {
+	font-size: 13px;
+	color: #6b7280;
+	margin: 1px 0 0;
+}
+.seamlessidx-stats-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+	border-top: 1px solid #f3f4f6;
+	padding: 16px 22px;
+}
+.seamlessidx-stats-tile {
+	text-align: center;
+	background: #f9fafb;
+	border-radius: 10px;
+	padding: 9px 2px;
+}
+.seamlessidx-stats-tile-value {
+	font-size: 15px;
+	font-weight: 700;
+	color: #111827;
+	margin: 0;
+}
+.seamlessidx-stats-tile-label {
+	font-size: 10px;
+	color: #6b7280;
+	margin: 2px 0 0;
+}
+.seamlessidx-stats-cta {
+	padding: 4px 22px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+}
+.seamlessidx-stats-cta-row {
+	display: flex;
+	gap: 9px;
+}
+.seamlessidx-stats-cta-row .seamlessidx-btn-outline {
+	flex: 1;
+}
+.seamlessidx-btn-primary,
+.seamlessidx-btn-secondary,
+.seamlessidx-btn-outline {
+	width: 100%;
+	border-radius: 10px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	text-decoration: none;
+	box-sizing: border-box;
+}
+.seamlessidx-btn-primary {
+	background: var(--seamlessidx-primary, #2563eb);
+	color: #fff;
+	border: none;
+	padding: 13px;
+}
+.seamlessidx-btn-primary:hover {
+	opacity: 0.92;
+}
+.seamlessidx-btn-secondary {
+	background: #fff;
+	color: var(--seamlessidx-primary, #2563eb);
+	border: 2px solid var(--seamlessidx-primary, #2563eb);
+	padding: 11px;
+}
+.seamlessidx-btn-secondary:hover {
+	background: color-mix(in srgb, var(--seamlessidx-primary, #2563eb) 8%, white);
+}
+.seamlessidx-btn-outline {
+	background: #fff;
+	color: #4b5563;
+	border: 1px solid #e5e7eb;
+	padding: 9px;
+}
+.seamlessidx-btn-outline:hover {
+	background: #f9fafb;
+}
+.seamlessidx-stats-snapshot {
+	border-top: 1px solid #f3f4f6;
+	padding: 18px 22px;
+}
+.seamlessidx-snapshot-title {
+	font-size: 11px;
+	font-weight: 700;
+	color: #9ca3af;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	margin: 0 0 10px;
+}
+.seamlessidx-stats-snapshot dl {
+	margin: 0;
+}
+.seamlessidx-snapshot-row {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	font-size: 13px;
+	padding: 5px 0;
+}
+.seamlessidx-snapshot-row dt {
+	color: #6b7280;
+	flex-shrink: 0;
+}
+.seamlessidx-snapshot-row dd {
+	color: #1f2937;
+	font-weight: 500;
+	text-align: right;
+	margin: 0;
+}
+.seamlessidx-agent-card {
+	border-top: 1px solid #f3f4f6;
+	padding: 16px 22px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.seamlessidx-agent-avatar {
+	width: 38px;
+	height: 38px;
+	border-radius: 9999px;
+	background: color-mix(in srgb, var(--seamlessidx-primary, #2563eb) 15%, white);
+	color: var(--seamlessidx-primary, #2563eb);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	font-size: 13px;
+	flex-shrink: 0;
+}
+.seamlessidx-agent-name {
+	font-size: 13px;
+	font-weight: 600;
+	color: #111827;
+	margin: 0;
+}
+.seamlessidx-agent-brokerage {
+	font-size: 12px;
+	color: #9ca3af;
+	margin: 1px 0 0;
+}
+
+/* Lead modal (Ask a Question / Schedule a Tour) */
+.seamlessidx-modal-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	background: rgba(0, 0, 0, 0.6);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+}
+/* See .seamlessidx-lightbox[hidden]'s comment above — same UA-stylesheet
+   specificity tie, same fix. */
+.seamlessidx-modal-backdrop[hidden] {
+	display: none;
+}
+.seamlessidx-modal {
+	position: relative;
+	background: #fff;
+	border-radius: 16px;
+	padding: 28px;
+	width: 100%;
+	max-width: 420px;
+	max-height: 90vh;
+	overflow-y: auto;
+}
+.seamlessidx-modal-close {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	background: none;
+	border: none;
+	color: #9ca3af;
+	cursor: pointer;
+	padding: 4px;
+}
+.seamlessidx-modal-close:hover {
+	color: #374151;
+}
+.seamlessidx-modal-title {
+	font-size: 19px;
+	font-weight: 700;
+	color: #111827;
+	margin: 0 0 18px;
+}
+.seamlessidx-form-field {
+	margin-bottom: 14px;
+}
+.seamlessidx-form-field label {
+	display: block;
+	font-size: 13px;
+	font-weight: 600;
+	color: #374151;
+	margin-bottom: 5px;
+}
+.seamlessidx-optional {
+	font-weight: 400;
+	color: #9ca3af;
+}
+.seamlessidx-form-field input,
+.seamlessidx-form-field textarea {
+	width: 100%;
+	padding: 9px 12px;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	font-size: 14px;
+	font-family: inherit;
+	resize: vertical;
+}
+.seamlessidx-form-field input:focus,
+.seamlessidx-form-field textarea:focus {
+	outline: none;
+	border-color: var(--seamlessidx-primary, #2563eb);
+}
+.seamlessidx-hp {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+.seamlessidx-lead-submit {
+	margin-top: 6px;
+}
+.seamlessidx-lead-status {
+	font-size: 13px;
+	color: #dc2626;
+	margin: 10px 0 0;
+	text-align: center;
+}
+.seamlessidx-lead-success {
+	text-align: center;
+	padding: 20px 0;
+	color: #374151;
+}
+.seamlessidx-lead-success svg {
+	color: #16a34a;
+	margin-bottom: 10px;
+}
+.seamlessidx-lead-success p {
+	font-size: 15px;
+	font-weight: 500;
+	margin: 0;
+}
+
+/* Save/login modal (templates/partials/save-login-modal.php) — reuses
+   .seamlessidx-modal-backdrop/.seamlessidx-modal/.seamlessidx-modal-close/
+   .seamlessidx-modal-title from the lead modal above; these are just its
+   own content. */
+.seamlessidx-save-modal-heading {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+.seamlessidx-save-modal-heading .seamlessidx-modal-title {
+	margin: 0;
+}
+.seamlessidx-save-modal-icon {
+	color: #ef4444;
+}
+.seamlessidx-save-modal-text {
+	font-size: 14px;
+	color: #6b7280;
+	line-height: 1.5;
+	margin: 0 0 20px;
+}
+.seamlessidx-save-modal-signup {
+	margin-top: 10px;
+}
+
+/* Save Search modal (templates/partials/save-search-modal.php) — reuses
+   .seamlessidx-modal-backdrop/.seamlessidx-modal/.seamlessidx-modal-close/
+   .seamlessidx-modal-title/.seamlessidx-form-field/.seamlessidx-lead-status
+   from the lead modal; these are just its own content. */
+.seamlessidx-save-search-heading {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	margin-bottom: 18px;
+}
+.seamlessidx-save-search-icon {
+	flex-shrink: 0;
+	width: 40px;
+	height: 40px;
+	border-radius: 9999px;
+	background: color-mix(in srgb, var(--seamlessidx-primary, #2563eb) 12%, white);
+	color: var(--seamlessidx-primary, #2563eb);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.seamlessidx-save-search-heading .seamlessidx-modal-title {
+	margin: 0;
+	font-size: 16px;
+}
+.seamlessidx-save-search-subtitle {
+	font-size: 12px;
+	color: #6b7280;
+	margin: 2px 0 0;
+}
+.seamlessidx-save-search-summary {
+	background: color-mix(in srgb, var(--seamlessidx-primary, #2563eb) 6%, white);
+	border-radius: 12px;
+	padding: 12px 16px;
+	margin-bottom: 18px;
+}
+.seamlessidx-save-search-summary-label {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--seamlessidx-primary, #2563eb);
+	margin: 0 0 2px;
+}
+.seamlessidx-save-search-summary-value {
+	font-size: 14px;
+	font-weight: 600;
+	color: #1e3a8a;
+	margin: 0;
+}
+.seamlessidx-save-search-summary-count {
+	font-size: 12px;
+	color: var(--seamlessidx-primary, #2563eb);
+	margin: 4px 0 0;
+}
+.seamlessidx-required {
+	color: #ef4444;
+}
+.seamlessidx-save-search-unsubscribe {
+	font-size: 11px;
+	color: #9ca3af;
+	text-align: center;
+	margin: 10px 0 0;
+}
+.seamlessidx-save-search-success {
+	text-align: center;
+	padding: 12px 0;
+}
+.seamlessidx-save-search-success svg {
+	color: #16a34a;
+	margin-bottom: 10px;
+}
+.seamlessidx-save-search-success h3 {
+	font-size: 17px;
+	font-weight: 700;
+	color: #111827;
+	margin: 0 0 8px;
+}
+.seamlessidx-save-search-success p {
+	font-size: 14px;
+	color: #6b7280;
+	margin: 0 0 20px;
+}
+.seamlessidx-save-search-success .seamlessidx-btn-primary {
+	width: 100%;
+}
+
+/* Chat widget embed (templates/partials/listing-chat-widget.php) — same
+   fixed-position, JS-resized iframe pattern as Waypointe Group's own
+   SeamlessIdxChatWidget.tsx (see that file's docblock). */
+.seamlessidx-chat-embed {
+	position: fixed;
+	bottom: 0;
+	right: 0;
+	z-index: 250;
+	width: 96px;
+	height: 96px;
+	transition: width 0.2s ease, height 0.2s ease;
+}
+.seamlessidx-chat-embed iframe {
+	width: 100%;
+	height: 100%;
+	border: none;
+	background: transparent;
+}
+
+/* Registration wall teaser (templates/registration-wall-teaser.php) — a
+   full page replacement, not an overlay (see that template's own docblock
+   for why: an overlay would still ship the gated content in the response). */
+.seamlessidx-wall-teaser {
+	max-width: 640px;
+	padding: 40px 16px;
+}
+.seamlessidx-wall-card {
+	border-radius: 16px;
+	overflow: hidden;
+	border: 1px solid #e5e7eb;
+}
+.seamlessidx-wall-photo {
+	aspect-ratio: 16 / 10;
+	background: #f3f4f6;
+}
+.seamlessidx-wall-photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+.seamlessidx-wall-card-body {
+	padding: 20px;
+}
+.seamlessidx-wall-price {
+	font-size: 24px;
+	font-weight: 700;
+	color: #111827;
+	margin: 0;
+}
+.seamlessidx-wall-address {
+	color: #4b5563;
+	margin: 4px 0 0;
+}
+.seamlessidx-wall-stats {
+	font-size: 14px;
+	color: #6b7280;
+	margin: 4px 0 0;
+}
+.seamlessidx-wall-cta {
+	margin-top: 24px;
+	background: color-mix(in srgb, var(--seamlessidx-primary, #2563eb) 6%, white);
+	border: 1px solid color-mix(in srgb, var(--seamlessidx-primary, #2563eb) 20%, white);
+	border-radius: 16px;
+	padding: 28px 24px;
+	text-align: center;
+}
+.seamlessidx-wall-cta svg {
+	color: var(--seamlessidx-primary, #2563eb);
+	margin-bottom: 10px;
+}
+.seamlessidx-wall-cta-title {
+	font-size: 18px;
+	font-weight: 700;
+	color: #111827;
+	margin: 0 0 6px;
+}
+.seamlessidx-wall-cta-text {
+	font-size: 14px;
+	color: #4b5563;
+	margin: 0 0 20px;
+}
+.seamlessidx-wall-cta-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+}
+.seamlessidx-wall-cta-buttons .seamlessidx-btn-primary,
+.seamlessidx-wall-cta-buttons .seamlessidx-btn-outline {
+	width: auto;
+	padding: 11px 24px;
+}
+
+/* Unavailable state */
+.seamlessidx-unavailable {
+	padding: 60px 0;
+	text-align: center;
+	color: #777;
+}
+
+/* [seamlessidx_hotsheet] on an ordinary page (templates/hotsheet.php): as
+   wide as the theme's content column (block themes publish it as
+   --wp--style--global--content-size; classic themes' columns already limit
+   it), no page-level padding, and as many card columns as fit that width
+   rather than the search page's viewport breakpoints. */
+.seamlessidx.seamlessidx-hotsheet {
+	max-width: var(--wp--style--global--content-size, 100%);
+	padding: 0;
+	margin: 1.5em auto;
+}
+.seamlessidx-hotsheet .seamlessidx-grid {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+.seamlessidx .seamlessidx-hotsheet-title {
+	font-size: 22px;
+	font-weight: 700;
+	color: #111827;
+	margin: 0 0 16px;
+	line-height: 1.3;
+}
+.seamlessidx-hotsheet-sample,
+.seamlessidx-hotsheet-notice {
+	font-size: 13px;
+	color: #92400e;
+	background: #fffbeb;
+	border: 1px solid #fde68a;
+	border-radius: 8px;
+	padding: 8px 12px;
+	margin: 0 0 16px;
+}
+.seamlessidx-hotsheet-empty,
+.seamlessidx-hotsheet-disclaimer {
+	font-size: 13px;
+	color: #6b7280;
+	margin: 12px 0 0;
+}
+.seamlessidx-hotsheet-more {
+	margin: 20px 0 0;
+	text-align: center;
+}
+.seamlessidx .seamlessidx-hotsheet-button {
+	display: inline-block;
+	background: var(--seamlessidx-primary, #2563eb);
+	color: #fff;
+	font-weight: 600;
+	font-size: 15px;
+	padding: 10px 22px;
+	border-radius: 10px;
+	text-decoration: none;
+}
+.seamlessidx .seamlessidx-hotsheet-button:hover {
+	color: #fff;
+	opacity: 0.92;
+}

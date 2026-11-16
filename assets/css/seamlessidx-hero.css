@@ -1,0 +1,57 @@
+/*
+ * [seamlessidx_search_bar] — hero search bar. Loaded only on pages that contain the shortcode.
+ *
+ * Deliberately not seamlessidx.css: that file (and its scripts) belong to the plugin's own
+ * search/listing pages and pull in Mapbox. Everything here is scoped under .seamlessidx-hero, and
+ * uses `font: inherit` so the bar takes the theme's typography instead of forcing a font.
+ * The button colour arrives as --seamlessidx-hero-primary, set inline from the dashboard's Primary Color.
+ */
+.seamlessidx-hero{--seamlessidx-hero-primary:#2563eb;--sidx-line:#e5e7eb;--sidx-muted:#6b7280;box-sizing:border-box;width:100%;line-height:1.4;color:#111827}
+.seamlessidx-hero *,.seamlessidx-hero *::before,.seamlessidx-hero *::after{box-sizing:border-box}
+
+.seamlessidx-hero .seamlessidx-hero-card{display:flex;flex-direction:column;gap:.5rem;margin:0 auto;padding:.5rem;background:#fff;border:1px solid var(--sidx-line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.seamlessidx-hero .seamlessidx-hero-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:0}
+
+.seamlessidx-hero .seamlessidx-hero-field{flex:1 1 15rem;display:flex;align-items:center;gap:.5rem;min-width:0;margin:0;padding:0 .75rem;border:1px solid transparent;border-radius:12px;cursor:text}
+.seamlessidx-hero .seamlessidx-hero-field:focus-within{outline:2px solid var(--seamlessidx-hero-primary);outline-offset:1px}
+.seamlessidx-hero .seamlessidx-hero-field input[type=search]{flex:1;width:100%;min-width:0;height:auto;min-height:0;margin:0;padding:.8rem 0;border:0;border-radius:0;background:transparent;box-shadow:none;outline:none;color:inherit;font:inherit;-webkit-appearance:none;appearance:none}
+.seamlessidx-hero .seamlessidx-hero-field input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
+.seamlessidx-hero .seamlessidx-hero-field input[type=search]::placeholder{color:#9ca3af;opacity:1}
+
+.seamlessidx-hero svg{flex:none;display:inline-block;vertical-align:middle}
+.seamlessidx-hero .seamlessidx-hero-icon{color:#9ca3af}
+
+.seamlessidx-hero .seamlessidx-hero-button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;flex:0 0 auto;margin:0;padding:.8rem 1.5rem;border:0;border-radius:12px;background:var(--seamlessidx-hero-primary);color:#fff;font:inherit;font-weight:600;line-height:1.2;text-decoration:none;text-transform:none;letter-spacing:normal;box-shadow:none;cursor:pointer}
+.seamlessidx-hero .seamlessidx-hero-button:hover,.seamlessidx-hero .seamlessidx-hero-button:focus{filter:brightness(.92)}
+/* Themes very commonly restyle every <button> with selectors like button:not(:hover):not(:active):not(.has-background),
+   which out-rank ours. The brand colour is the point of this button, so these few properties are !important. */
+.seamlessidx-hero .seamlessidx-hero-button,.seamlessidx-hero .seamlessidx-hero-button:hover,.seamlessidx-hero .seamlessidx-hero-button:focus,.seamlessidx-hero .seamlessidx-hero-button:active{background:var(--seamlessidx-hero-primary) !important;color:#fff !important;border:0 !important;text-decoration:none !important}
+.seamlessidx-hero .seamlessidx-hero-button:focus-visible{outline:2px solid var(--seamlessidx-hero-primary);outline-offset:2px}
+
+.seamlessidx-hero .seamlessidx-hero-title{margin:.35rem .5rem 0;font-size:1.1rem;font-weight:700;line-height:1.3;color:inherit}
+
+.seamlessidx-hero .seamlessidx-hero-cities{list-style:none;margin:.75rem 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.seamlessidx-hero .seamlessidx-hero-cities li{margin:0;padding:0}
+.seamlessidx-hero .seamlessidx-hero-cities a{display:inline-block;padding:.35rem .85rem;border-radius:999px;background:rgba(255,255,255,.92);color:#374151;font-size:.82rem;text-decoration:none;box-shadow:none}
+.seamlessidx-hero .seamlessidx-hero-cities a:hover,.seamlessidx-hero .seamlessidx-hero-cities a:focus{background:#fff;color:var(--seamlessidx-hero-primary)}
+
+/* ---- the four styles ---- */
+.seamlessidx-hero-minimal .seamlessidx-hero-card{max-width:32rem}
+
+.seamlessidx-hero-filters .seamlessidx-hero-card{max-width:48rem}
+.seamlessidx-hero-filters .seamlessidx-hero-field{border-color:var(--sidx-line)}
+.seamlessidx-hero .seamlessidx-hero-selects label{flex:1 1 9rem;margin:0}
+.seamlessidx-hero .seamlessidx-hero-selects select{display:block;width:100%;height:auto;margin:0;padding:.75rem .7rem;border:1px solid var(--sidx-line);border-radius:12px;background-color:#fff;color:inherit;font:inherit;box-shadow:none}
+
+.seamlessidx-hero-wide .seamlessidx-hero-card{max-width:60rem;padding:.6rem}
+.seamlessidx-hero-wide .seamlessidx-hero-field input[type=search]{padding:1rem 0;font-size:1.05rem}
+
+.seamlessidx-hero-half .seamlessidx-hero-card{max-width:24rem;padding:1.1rem}
+.seamlessidx-hero-half .seamlessidx-hero-row{flex-direction:column}
+.seamlessidx-hero-half .seamlessidx-hero-field{flex:none;border-color:var(--sidx-line)}
+.seamlessidx-hero-half .seamlessidx-hero-button{width:100%}
+
+.seamlessidx-hero-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.seamlessidx-hero-notice{padding:.6rem .9rem;border-radius:8px;background:#fffbeb;color:#92400e;font-size:.9rem}
+
+@media (max-width:520px){.seamlessidx-hero .seamlessidx-hero-button{flex:1 1 100%}}
