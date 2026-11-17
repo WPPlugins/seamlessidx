@@ -4,7 +4,7 @@ Tags: real estate, idx, mls, property search, listings
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,10 @@ Mapbox [Terms of Service](https://www.mapbox.com/legal/tos) and [Privacy Policy]
 Listing photos load in the visitor's browser from the image addresses in the listing data, so those image hosts receive the visitor's IP address. The hosts depend on your MLS.
 
 == Changelog ==
+
+= 1.10.0 =
+* New: a Neighborhood section on every listing page, built into the page so search engines read it too. It shows the closest groceries, coffee shops, restaurants and parks, the nearest public schools with grades and district (Pro and Brokerage), and the FEMA flood zone when the home is in one. School ratings are not shown.
+* The old sample "Nearby Schools" box with ratings is gone.
 
 = 1.9.0 =
 * New: [seamlessidx_hotsheet id="…"] shortcode. Put any of your hotsheets on a page or post, with the homes as part of the page itself. Unlike the embed code, search engines count them as your page's content, and each home opens on this site. Copy it from Portal → Hotsheets → WordPress plugin.

@@ -10,7 +10,7 @@
  * render). Deliberately NOT ported: the Save/Heart button (needs a
  * SeamlessIDX portal buyer account, which has no login bridge onto a
  * client's separate WordPress domain). Everything else — gallery, stats,
- * AI Insights, features, property details, schools, mortgage calculator,
+ * AI Insights, features, property details, neighborhood, mortgage calculator,
  * location map, nearby listings, MLS attribution, and a real working lead
  * form — is here.
  *
@@ -60,9 +60,6 @@ if ( ! empty( $listing['lotSqft'] ) ) $detail_rows[] = [ __( 'Lot Size', 'seamle
 if ( isset( $details['hoaFee'] ) ) $detail_rows[] = [ __( 'HOA Fee', 'seamlessidx' ), Render::format_price( $details['hoaFee'] ) . '/' . mb_strtolower( $details['hoaFrequency'] ?? 'mo' ) ];
 if ( ! empty( $details['propertyTax'] ) ) $detail_rows[] = [ __( 'Est. Annual Tax', 'seamlessidx' ), Render::format_price( $details['propertyTax'] ) ];
 
-$schools = $listing['schools'] ?? [];
-$school_order = [ 'Elementary' => 0, 'Middle' => 1, 'High' => 2 ];
-usort( $schools, static fn( $a, $b ) => ( $school_order[ $a['type'] ?? '' ] ?? 9 ) <=> ( $school_order[ $b['type'] ?? '' ] ?? 9 ) );
 ?>
 <div class="seamlessidx seamlessidx-listing">
 	<?php include SEAMLESSIDX_PATH . 'templates/partials/breadcrumbs.php'; ?>
@@ -127,25 +124,7 @@ usort( $schools, static fn( $a, $b ) => ( $school_order[ $a['type'] ?? '' ] ?? 9
 
 					<?php include SEAMLESSIDX_PATH . 'templates/partials/listing-map.php'; ?>
 
-					<?php if ( ! empty( $schools ) ) : ?>
-						<div class="seamlessidx-block">
-							<h2 class="seamlessidx-block-heading"><?php Icons::the( 'graduation-cap', 18 ); ?> <?php esc_html_e( 'Nearby Schools', 'seamlessidx' ); ?></h2>
-							<div class="seamlessidx-schools-list">
-								<?php foreach ( $schools as $school ) : ?>
-									<div class="seamlessidx-school-row">
-										<div>
-											<p class="seamlessidx-school-name"><?php echo esc_html( $school['name'] ?? '' ); ?></p>
-											<p class="seamlessidx-school-meta"><?php echo esc_html( ( $school['type'] ?? '' ) . ' · ' . ( $school['distance'] ?? '' ) ); ?></p>
-										</div>
-										<?php if ( isset( $school['rating'] ) ) : ?>
-											<span class="seamlessidx-school-rating"><?php Icons::the( 'star', 13 ); ?><?php echo esc_html( $school['rating'] ); ?>/10</span>
-										<?php endif; ?>
-									</div>
-								<?php endforeach; ?>
-							</div>
-							<p class="seamlessidx-schools-disclaimer"><?php esc_html_e( 'School ratings sourced from GreatSchools. Boundaries subject to change — verify with district.', 'seamlessidx' ); ?></p>
-						</div>
-					<?php endif; ?>
+					<?php include SEAMLESSIDX_PATH . 'templates/partials/neighborhood.php'; ?>
 
 					<?php include SEAMLESSIDX_PATH . 'templates/partials/mortgage-calculator.php'; ?>
 

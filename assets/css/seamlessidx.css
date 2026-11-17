@@ -1342,6 +1342,82 @@
 	margin: 12px 0 0;
 }
 
+/* Neighborhood (1.10.0) */
+.seamlessidx-nbhd-subheading {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #111827;
+	margin: 20px 0 8px;
+}
+.seamlessidx-neighborhood .seamlessidx-block-heading + .seamlessidx-nbhd-subheading {
+	margin-top: 4px;
+}
+.seamlessidx-nbhd-places {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+@media (max-width: 560px) {
+	.seamlessidx-nbhd-places {
+		grid-template-columns: 1fr;
+	}
+}
+.seamlessidx-nbhd-group {
+	background: #f9fafb;
+	border-radius: 12px;
+	padding: 12px;
+}
+.seamlessidx-nbhd-group-label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+	color: #6b7280;
+	margin: 0 0 6px;
+}
+.seamlessidx-nbhd-group ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.seamlessidx-nbhd-group li {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	font-size: 14px;
+	padding: 2px 0;
+	margin: 0;
+}
+.seamlessidx-nbhd-name {
+	color: #1f2937;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	min-width: 0;
+}
+.seamlessidx-nbhd-dist {
+	color: #6b7280;
+	font-size: 14px;
+	flex-shrink: 0;
+}
+.seamlessidx-nbhd-flood {
+	font-size: 14px;
+	color: #1f2937;
+	margin: 0;
+}
+.seamlessidx-nbhd-flood span {
+	color: #6b7280;
+}
+.seamlessidx-nbhd-flood-high {
+	color: #b45309;
+}
+
 /* Mortgage calculator */
 .seamlessidx-mortgage-field {
 	margin-bottom: 16px;

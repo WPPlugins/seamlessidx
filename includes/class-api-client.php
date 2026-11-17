@@ -22,6 +22,10 @@ class ApiClient {
 	const TTL_CITIES_STALE = 24 * HOUR_IN_SECONDS;
 	const TTL_AREAS_FRESH  = HOUR_IN_SECONDS;
 	const TTL_AREAS_STALE  = 24 * HOUR_IN_SECONDS;
+	// Nearby places, schools and flood zones barely change; a week of stale
+	// fallback keeps the section up through any platform hiccup.
+	const TTL_NEIGHBORHOOD_FRESH = 12 * HOUR_IN_SECONDS;
+	const TTL_NEIGHBORHOOD_STALE = 7 * DAY_IN_SECONDS;
 
 	// A dedicated sentinel (not `false` directly) so `request()`'s own
 	// return type stays unambiguous internally — see get_listing()'s
@@ -99,6 +103,18 @@ class ApiClient {
 	 */
 	public static function get_areas() {
 		return self::cached_get( 'areas', '/areas', self::TTL_AREAS_FRESH, self::TTL_AREAS_STALE );
+	}
+
+	/**
+	 * A listing's Neighborhood section (/api/v1/listings/{id}/neighborhood,
+	 * 1.10.0): nearby places, nearest public schools (null when the plan
+	 * doesn't include schools), FEMA flood zone. false = not found / an older
+	 * platform without the endpoint; null = unreachable — either way the
+	 * section is left out.
+	 */
+	public static function get_neighborhood( $mls_id ) {
+		$key = 'nbhd_' . sanitize_key( $mls_id );
+		return self::cached_get( $key, '/listings/' . rawurlencode( $mls_id ) . '/neighborhood', self::TTL_NEIGHBORHOOD_FRESH, self::TTL_NEIGHBORHOOD_STALE );
 	}
 
 	/** One of the client's hotsheets with its homes (/api/v1/hotsheets/{id}, 1.9.0); false = not theirs / gone. */
