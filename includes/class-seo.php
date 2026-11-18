@@ -450,8 +450,10 @@ class Seo {
 		// top of real content, never a noindex; see templates/listing-detail.php).
 		$robots['noindex']  = false;
 		$robots['nofollow'] = false;
-		// Except the terms page, same as the hosted site's.
-		if ( self::current_route() === 'terms' ) {
+		// Except the terms page, same as the hosted site's, and every page
+		// while the MLS isn't connected yet: sample homes stay out of search
+		// engines (1.10.3).
+		if ( self::current_route() === 'terms' || ApiClient::is_sample_data() ) {
 			$robots['noindex'] = true;
 		}
 		return $robots;

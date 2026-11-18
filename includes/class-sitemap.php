@@ -43,8 +43,16 @@ class Sitemap {
 		add_filter( 'rank_math/sitemap/index', [ __CLASS__, 'index_entry' ], 11 );
 	}
 
+	/**
+	 * Advertise nothing while the site shows sample homes (MLS not connected
+	 * yet); every page is noindex then too (Seo::robots). (1.10.3)
+	 */
+	private static function has_listings() {
+		return Settings::is_connected() && ! ApiClient::is_sample_data();
+	}
+
 	public static function register_provider( $sitemaps ) {
-		if ( ! Settings::is_connected() ) {
+		if ( ! self::has_listings() ) {
 			return;
 		}
 		$sitemaps->registry->add_provider( 'seamlessidx', new SitemapProvider() );
@@ -59,7 +67,7 @@ class Sitemap {
 	}
 
 	public static function robots_txt( $output, $is_public ) {
-		if ( ! $is_public || ! Settings::is_connected() ) {
+		if ( ! $is_public || ! self::has_listings() ) {
 			return $output;
 		}
 		return rtrim( $output ) . "\nSitemap: " . esc_url_raw( self::url() ) . "\n";
@@ -67,7 +75,7 @@ class Sitemap {
 
 	/** Our sitemap as one <sitemap> entry in Yoast's / Rank Math's sitemap index. */
 	public static function index_entry( $xml ) {
-		if ( ! Settings::is_connected() ) {
+		if ( ! self::has_listings() ) {
 			return $xml;
 		}
 		$lastmod = '';
@@ -112,6 +120,11 @@ class Sitemap {
 	 * @return array<int, array{loc: string, lastmod: string}>
 	 */
 	public static function all_urls() {
+		// Sample homes: an empty urlset (not cached, so real listings show up
+		// as soon as the MLS connects).
+		if ( ApiClient::is_sample_data() ) {
+			return [];
+		}
 		$cached = Cache::get_fresh( self::CACHE_KEY );
 		if ( $cached !== false ) {
 			return $cached;

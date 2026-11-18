@@ -4,7 +4,7 @@ Tags: real estate, idx, mls, property search, listings
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.10.0
+Stable tag: 1.10.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,15 @@ Mapbox [Terms of Service](https://www.mapbox.com/legal/tos) and [Privacy Policy]
 Listing photos load in the visitor's browser from the image addresses in the listing data, so those image hosts receive the visitor's IP address. The hosts depend on your MLS.
 
 == Changelog ==
+
+= 1.10.3 =
+* While your MLS isn't connected yet, your search and listing pages show sample homes. Those pages now tell search engines not to index them, and the listings sitemap stays empty. Both switch back on automatically once your MLS is connected.
+
+= 1.10.2 =
+* Listing pages: "Nearby Schools" and "Flood Zone" headings now match the "Neighborhood" heading, with icons in your brand color.
+
+= 1.10.1 =
+* Every listing now shows its flood zone status. Homes outside FEMA's mapped risk zones read "Not in a FEMA-mapped flood zone", with a note that unstudied areas can still flood.
 
 = 1.10.0 =
 * New: a Neighborhood section on every listing page, built into the page so search engines read it too. It shows the closest groceries, coffee shops, restaurants and parks, the nearest public schools with grades and district (Pro and Brokerage), and the FEMA flood zone when the home is in one. School ratings are not shown.

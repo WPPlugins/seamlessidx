@@ -1355,6 +1355,14 @@
 .seamlessidx-neighborhood .seamlessidx-block-heading + .seamlessidx-nbhd-subheading {
 	margin-top: 4px;
 }
+/* Neighborhood, Nearby Schools and Flood Zone share one heading style
+   (1.10.2), icons in the brand color — matches the hosted listing page. */
+.seamlessidx-neighborhood .seamlessidx-block-heading svg {
+	color: var(--seamlessidx-primary, #2563eb);
+}
+.seamlessidx-nbhd-heading {
+	margin-top: 24px;
+}
 .seamlessidx-nbhd-places {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));

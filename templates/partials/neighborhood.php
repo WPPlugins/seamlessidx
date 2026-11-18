@@ -20,6 +20,10 @@ if ( ! is_array( $seamlessidx_nbhd ) ) {
 $seamlessidx_nbhd_places  = is_array( $seamlessidx_nbhd['places'] ?? null ) ? $seamlessidx_nbhd['places'] : [];
 $seamlessidx_nbhd_schools = is_array( $seamlessidx_nbhd['schools'] ?? null ) ? $seamlessidx_nbhd['schools'] : [];
 $seamlessidx_nbhd_flood   = is_array( $seamlessidx_nbhd['flood'] ?? null ) ? $seamlessidx_nbhd['flood'] : null;
+// Platform 2026-11-17+: no risk zone found → floodNotMapped (flood stays null).
+if ( ! $seamlessidx_nbhd_flood && ! empty( $seamlessidx_nbhd['floodNotMapped'] ) ) {
+	$seamlessidx_nbhd_flood = [ 'zone' => '', 'label' => __( 'Not in a FEMA-mapped flood zone', 'seamlessidx' ), 'highRisk' => false ];
+}
 if ( ! $seamlessidx_nbhd_places && ! $seamlessidx_nbhd_schools && ! $seamlessidx_nbhd_flood ) {
 	return;
 }
@@ -75,7 +79,7 @@ $seamlessidx_nbhd_miles = static function ( $mi ) {
 	<?php endif; ?>
 
 	<?php if ( $seamlessidx_nbhd_schools ) : ?>
-		<h3 class="seamlessidx-nbhd-subheading"><?php Icons::the( 'graduation-cap', 15 ); ?> <?php esc_html_e( 'Nearby public schools', 'seamlessidx' ); ?></h3>
+		<h3 class="seamlessidx-block-heading seamlessidx-nbhd-heading"><?php Icons::the( 'graduation-cap', 18 ); ?> <?php esc_html_e( 'Nearby Schools', 'seamlessidx' ); ?></h3>
 		<div class="seamlessidx-schools-list">
 			<?php foreach ( $seamlessidx_nbhd_schools as $seamlessidx_school ) : ?>
 				<?php
@@ -98,15 +102,22 @@ $seamlessidx_nbhd_miles = static function ( $mi ) {
 	<?php endif; ?>
 
 	<?php if ( $seamlessidx_nbhd_flood ) : ?>
-		<h3 class="seamlessidx-nbhd-subheading"><?php Icons::the( 'waves', 15 ); ?> <?php esc_html_e( 'Flood zone', 'seamlessidx' ); ?></h3>
+		<h3 class="seamlessidx-block-heading seamlessidx-nbhd-heading"><?php Icons::the( 'waves', 18 ); ?> <?php esc_html_e( 'Flood Zone', 'seamlessidx' ); ?></h3>
 		<p class="seamlessidx-nbhd-flood">
 			<strong class="<?php echo ! empty( $seamlessidx_nbhd_flood['highRisk'] ) ? 'seamlessidx-nbhd-flood-high' : ''; ?>"><?php echo esc_html( $seamlessidx_nbhd_flood['label'] ?? '' ); ?></strong>
-			<?php /* translators: %s: FEMA flood zone code, e.g. AE */ ?>
-			<span> · <?php echo esc_html( sprintf( __( 'FEMA zone %s', 'seamlessidx' ), $seamlessidx_nbhd_flood['zone'] ?? '' ) ); ?></span>
+			<?php if ( ! empty( $seamlessidx_nbhd_flood['zone'] ) ) : ?>
+				<?php /* translators: %s: FEMA flood zone code, e.g. AE */ ?>
+				<span> · <?php echo esc_html( sprintf( __( 'FEMA zone %s', 'seamlessidx' ), $seamlessidx_nbhd_flood['zone'] ) ); ?></span>
+			<?php endif; ?>
 		</p>
 		<p class="seamlessidx-schools-disclaimer">
 			<?php if ( ! empty( $seamlessidx_nbhd_flood['highRisk'] ) ) esc_html_e( 'Lenders usually require flood insurance in this zone.', 'seamlessidx' ); ?>
-			<?php esc_html_e( 'From FEMA flood maps for this location. Confirm with a flood zone determination before you buy.', 'seamlessidx' ); ?>
+			<?php if ( ! empty( $seamlessidx_nbhd_flood['zone'] ) ) : ?>
+				<?php esc_html_e( 'From FEMA flood maps for this location.', 'seamlessidx' ); ?>
+			<?php else : ?>
+				<?php esc_html_e( 'Areas FEMA has not studied can still flood.', 'seamlessidx' ); ?>
+			<?php endif; ?>
+			<?php esc_html_e( 'Confirm with a flood zone determination before you buy.', 'seamlessidx' ); ?>
 		</p>
 	<?php endif; ?>
 

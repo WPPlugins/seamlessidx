@@ -58,6 +58,17 @@ class ApiClient {
 	}
 
 	/**
+	 * True while the client's MLS isn't connected yet (every free trial), so
+	 * search and listing pages show sample homes. Those pages stay out of
+	 * search engines (Seo::robots, Render, Sitemap). Clears itself, within
+	 * the brand cache's hour, once the MLS connects. (1.10.3)
+	 */
+	public static function is_sample_data() {
+		$brand = self::get_brand();
+		return is_array( $brand ) && ! empty( $brand['sampleData'] );
+	}
+
+	/**
 	 * @param array $args Whitelisted/sanitized query args — see
 	 *   templates/search-results.php, which builds this from $_GET.
 	 * @return array|string|null {listings, page, pageSize, hasMore};

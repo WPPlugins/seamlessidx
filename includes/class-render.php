@@ -57,6 +57,13 @@ class Render {
 			return;
 		}
 
+		// Sample homes (MLS not connected yet): a header as well as the robots
+		// meta (Seo::robots), so an SEO plugin that takes over wp_robots can't
+		// drop it. (1.10.3)
+		if ( $route !== 'sitemap' && Settings::is_connected() && ApiClient::is_sample_data() ) {
+			header( 'X-Robots-Tag: noindex, follow' );
+		}
+
 		if ( $route === 'sitemap' ) {
 			// XML, not a themed page (404s itself when not connected).
 			Sitemap::render();
