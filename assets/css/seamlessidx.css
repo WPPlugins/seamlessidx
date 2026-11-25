@@ -79,7 +79,12 @@
 	color: #9ca3af;
 	pointer-events: none;
 }
-.seamlessidx-search-field input {
+/* Every text box below is scoped one level deeper than it needs to be on
+   purpose: themes style inputs as input[type=text] (same specificity as a
+   bare ".class input") and load after us, so they won — Hello Elementor's
+   padding:.5rem 1rem put the placeholder on top of the search icon
+   (ginaweigumhomes.com, 2026-11-25). */
+.seamlessidx .seamlessidx-search-field input {
 	width: 100%;
 	padding: 9px 14px 9px 34px;
 	border: 1px solid #d1d5db;
@@ -87,7 +92,7 @@
 	font-size: 14px;
 	background: #fff;
 }
-.seamlessidx-search-field input:focus {
+.seamlessidx .seamlessidx-search-field input:focus {
 	outline: none;
 	border-color: var(--seamlessidx-primary, #2563eb);
 	box-shadow: 0 0 0 3px color-mix(in srgb, var(--seamlessidx-primary, #2563eb) 20%, transparent);
@@ -224,16 +229,16 @@
 	font-weight: 600;
 	color: #6b7280;
 }
-.seamlessidx-panel-field select,
-.seamlessidx-panel-field input {
+.seamlessidx .seamlessidx-panel-field select,
+.seamlessidx .seamlessidx-panel-field input {
 	padding: 8px 10px;
 	border: 1px solid #d1d5db;
 	border-radius: 8px;
 	font-size: 14px;
 	background: #fff;
 }
-.seamlessidx-panel-field select:focus,
-.seamlessidx-panel-field input:focus {
+.seamlessidx .seamlessidx-panel-field select:focus,
+.seamlessidx .seamlessidx-panel-field input:focus {
 	outline: none;
 	border-color: var(--seamlessidx-primary, #2563eb);
 }
@@ -332,6 +337,18 @@
 	gap: 12px;
 	padding-top: 20px;
 	padding-bottom: 20px;
+}
+/* The agent's approved city intro (1.11.0), above the live-numbers line. */
+.seamlessidx-agent-intro {
+	flex-basis: 100%;
+	max-width: 720px;
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.65;
+	color: #374151;
+}
+.seamlessidx-agent-intro p {
+	margin: 0 0 12px;
 }
 .seamlessidx-city-intro {
 	flex-basis: 100%;
@@ -1713,7 +1730,7 @@
 	gap: 8px;
 	margin: 0;
 }
-.seamlessidx-ask-ai-form input {
+.seamlessidx-ai-insights .seamlessidx-ask-ai-form input {
 	flex: 1;
 	min-width: 0;
 	padding: 8px 12px;
@@ -2102,8 +2119,8 @@
 	font-weight: 400;
 	color: #9ca3af;
 }
-.seamlessidx-form-field input,
-.seamlessidx-form-field textarea {
+.seamlessidx-modal-backdrop .seamlessidx-form-field input,
+.seamlessidx-modal-backdrop .seamlessidx-form-field textarea {
 	width: 100%;
 	padding: 9px 12px;
 	border: 1px solid #d1d5db;
@@ -2112,8 +2129,8 @@
 	font-family: inherit;
 	resize: vertical;
 }
-.seamlessidx-form-field input:focus,
-.seamlessidx-form-field textarea:focus {
+.seamlessidx-modal-backdrop .seamlessidx-form-field input:focus,
+.seamlessidx-modal-backdrop .seamlessidx-form-field textarea:focus {
 	outline: none;
 	border-color: var(--seamlessidx-primary, #2563eb);
 }

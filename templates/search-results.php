@@ -108,7 +108,20 @@ foreach ( $listings as $l ) {
 				$seamlessidx_city_total = (int) ( $city_context['count'] ?? 0 );
 				$seamlessidx_city_min   = (int) ( $city_context['minPrice'] ?? 0 );
 				$seamlessidx_city_max   = (int) ( $city_context['maxPrice'] ?? 0 );
+				// The agent's own approved intro for this city (1.11.0), from
+				// /api/v1/areas: plain-text paragraphs, above the live numbers.
+				$seamlessidx_area_city = Render::areas_for_city( $city_context['city'] ?? '', $city_context['state'] ?? '' );
+				$seamlessidx_agent_intro = ( is_array( $seamlessidx_area_city ) && ! empty( $seamlessidx_area_city['intro'] ) && is_array( $seamlessidx_area_city['intro'] ) ) ? $seamlessidx_area_city['intro'] : [];
 				?>
+				<?php if ( $seamlessidx_agent_intro ) : ?>
+					<div class="seamlessidx-agent-intro">
+						<?php foreach ( array_slice( $seamlessidx_agent_intro, 0, 6 ) as $seamlessidx_intro_paragraph ) : ?>
+							<?php if ( is_string( $seamlessidx_intro_paragraph ) && '' !== trim( $seamlessidx_intro_paragraph ) ) : ?>
+								<p><?php echo esc_html( $seamlessidx_intro_paragraph ); ?></p>
+							<?php endif; ?>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
 				<p class="seamlessidx-city-intro">
 					<?php
 					echo esc_html( sprintf(
