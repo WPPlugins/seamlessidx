@@ -255,8 +255,13 @@ class Render {
 		// shouldn't happen given the API's own contract, but is treated the
 		// same defensively.
 		if ( $result === false || empty( $result['listing'] ) ) {
-			self::output( 404, 'error-unavailable', [ 'reason' => 'not_found' ] );
-			return;
+			// Gone from the feed (sold, expired, withdrawn): old links in
+			// alert emails, social posts and search results land on homes in
+			// the same area instead of a dead end. 302, not 301: an MLS
+			// number can come back (a reactivated listing), and browsers
+			// cache 301s for good.
+			wp_safe_redirect( self::dead_listing_target( $slug ), 302 );
+			exit;
 		}
 
 		$listing = $result['listing'];
@@ -434,6 +439,41 @@ class Render {
 	}
 
 	/** The MLS id is always the final hyphen-separated segment — see build_listing_slug(). */
+	/**
+	 * Where a removed listing's address sends visitors: its city's page while
+	 * that city still has listings, otherwise the search page. Listing slugs
+	 * are "{street}-{city}-{state}-{zip}-{mlsId}" (build_listing_slug), so
+	 * the city is found by looking for "-{city}-{state}-" in the slug, using
+	 * the same sanitize_title() that built it; the longest match wins
+	 * ("salt-lake-city-ut" over "lake-city-ut"). Short links that only carry
+	 * the MLS number (/home-{mlsId}/) go to the search page.
+	 */
+	public static function dead_listing_target( $slug ) {
+		$cities = ApiClient::get_cities();
+		$list   = is_array( $cities ) ? ( $cities['cities'] ?? [] ) : [];
+		return self::dead_listing_target_from( (string) $slug, $list ) ?? Rewrite::search_url();
+	}
+
+	/** The pure part of dead_listing_target(): the city page URL, or null. */
+	public static function dead_listing_target_from( $slug, array $cities ) {
+		$parts = explode( '-', $slug );
+		array_pop( $parts ); // the MLS id
+		$haystack = '-' . implode( '-', $parts ) . '-';
+		$best     = null;
+		$best_len = 0;
+		foreach ( $cities as $c ) {
+			if ( empty( $c['slug'] ) || empty( $c['city'] ) ) {
+				continue;
+			}
+			$needle = sanitize_title( $c['city'] . ' ' . ( $c['state'] ?? '' ) );
+			if ( $needle !== '' && strlen( $needle ) > $best_len && strpos( $haystack, '-' . $needle . '-' ) !== false ) {
+				$best     = $c['slug'];
+				$best_len = strlen( $needle );
+			}
+		}
+		return $best ? Rewrite::city_url( $best ) : null;
+	}
+
 	public static function mls_id_from_slug( $slug ) {
 		$parts = explode( '-', (string) $slug );
 		return end( $parts );

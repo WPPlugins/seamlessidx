@@ -4,7 +4,7 @@ Tags: real estate, idx, mls, property search, listings
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.11.1
+Stable tag: 1.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,9 @@ Mapbox [Terms of Service](https://www.mapbox.com/legal/tos) and [Privacy Policy]
 Listing photos load in the visitor's browser from the image addresses in the listing data, so those image hosts receive the visitor's IP address. The hosts depend on your MLS.
 
 == Changelog ==
+
+= 1.12.0 =
+* When a listing sells or comes off the market, its page now sends visitors to that city's page on your site (or to your search page if the city has no homes left), instead of a "no longer available" message. Old links in emails, social posts and search results keep bringing people to homes they can still buy.
 
 = 1.11.1 =
 * Search box and form fields keep their own look on themes that style every text box (for example Hello Elementor): the search icon no longer sits on top of the placeholder text.
